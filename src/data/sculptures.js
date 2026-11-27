@@ -5,17 +5,19 @@
 const photoUrl = (folder, name) => `${import.meta.env.BASE_URL}esculturas/${folder}/${name}.webp`;
 
 // Cartela "Essência Natural": cores em que as esculturas são produzidas.
-// "swatch" é o recorte da pincelada da cartela; "hex" é o tom médio, usado como reserva.
+// "swatch" é o recorte da foto da amostra real (com textura); "hex" é o tom médio, usado como reserva.
 export const SCULPTURE_PALETTE_NAME = "Essência Natural";
 export const SCULPTURE_COLORS = [
-  { code: "602", name: "Oliva Imperial", hex: "#373825" },
-  { code: "552", name: "Terracota Toscana", hex: "#71493a" },
-  { code: "920", name: "Areia Natural", hex: "#e6dbca" },
-  { code: "668", name: "Névoa de Linho", hex: "#dcd8d1" },
-  { code: "633", name: "Cinza Sereno", hex: "#cdcfd0" },
-  { code: "600", name: "Sálvia Mineral", hex: "#a29b86" },
-  { code: "2149", name: "Verde Orvalho", hex: "#96a27d" }
+  { code: "602", name: "Oliva Imperial", hex: "#474336" },
+  { code: "552", name: "Terracota Toscana", hex: "#784730" },
+  { code: "920", name: "Areia Natural", hex: "#c9c2af" },
+  { code: "668", name: "Névoa de Linho", hex: "#bab6ae" },
+  { code: "633", name: "Cinza Sereno", hex: "#979b9b" },
+  { code: "600", name: "Sálvia Mineral", hex: "#8b8a78" },
+  { code: "2149", name: "Verde Orvalho", hex: "#98a888" }
 ].map((color) => ({ ...color, swatch: `${import.meta.env.BASE_URL}esculturas/cores/${color.code}.webp` }));
+
+export const SCULPTURE_COLOR_SAMPLE_PHOTO = `${import.meta.env.BASE_URL}esculturas/cores/amostra-real.webp`;
 
 export const colorLabel = (color) => `${color.code} ${color.name}`;
 

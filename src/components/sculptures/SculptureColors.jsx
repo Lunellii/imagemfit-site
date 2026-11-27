@@ -1,5 +1,5 @@
 import { Check } from "lucide-react";
-import { SCULPTURE_COLORS, SCULPTURE_PALETTE_NAME } from "@/data/sculptures";
+import { SCULPTURE_COLORS, SCULPTURE_COLOR_SAMPLE_PHOTO, SCULPTURE_PALETTE_NAME } from "@/data/sculptures";
 
 const swatchStyle = (color) => ({
   backgroundColor: color.hex,
@@ -18,16 +18,29 @@ export function SculpturePalette() {
         </div>
         <p className="text-xs text-white/45">As esculturas são feitas em qualquer uma destas cores.</p>
       </div>
-      <ul className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4 lg:grid-cols-7">
-        {SCULPTURE_COLORS.map((color) => (
-          <li key={color.code}>
-            <div className="h-12 w-full border border-white/10" style={swatchStyle(color)} role="img" aria-label={`Cor ${color.name}`} />
-            <p className="mt-2 font-mono text-[11px] text-gold">{color.code}</p>
-            <p className="text-xs leading-snug text-white/75">{color.name}</p>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-5 text-[11px] italic text-white/35">Cores aproximadas: o tom pode variar conforme a tela.</p>
+      <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_220px] lg:grid-cols-[minmax(0,1fr)_260px]">
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4">
+          {SCULPTURE_COLORS.map((color) => (
+            <li key={color.code}>
+              <div className="h-16 w-full border border-white/10" style={swatchStyle(color)} role="img" aria-label={`Cor ${color.name}`} />
+              <p className="mt-2 font-mono text-[11px] text-gold">{color.code}</p>
+              <p className="text-xs leading-snug text-white/75">{color.name}</p>
+            </li>
+          ))}
+        </ul>
+        <figure>
+          <img
+            src={SCULPTURE_COLOR_SAMPLE_PHOTO}
+            alt="Foto da amostra real com as sete cores e a textura do acabamento"
+            loading="lazy"
+            decoding="async"
+            draggable={false}
+            className="aspect-square w-full border border-white/10 object-cover"
+          />
+          <figcaption className="mt-2 text-[11px] text-white/45">Amostra real do acabamento, com a textura das peças.</figcaption>
+        </figure>
+      </div>
+      <p className="mt-5 text-[11px] italic text-white/35">Amostras fotografadas do acabamento real. O tom pode variar um pouco conforme a tela.</p>
     </div>
   );
 }
