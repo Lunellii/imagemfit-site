@@ -1,4 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap");
+/* Archivo: títulos do site. Playfair Display continua carregada só para as imagens de compartilhar (shareImageKit). */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,112,500;0,112,600;0,112,700;0,112,800;1,112,600&family=Playfair+Display:ital,wght@0,600;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -53,7 +54,7 @@
 
 @layer base {
   :root {
-    --font-heading: "Playfair Display", serif;
+    --font-heading: "Archivo", sans-serif;
     --font-body: "Montserrat", sans-serif;
 
     --background: 0 0% 12%;
