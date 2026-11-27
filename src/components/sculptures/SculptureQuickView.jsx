@@ -5,11 +5,23 @@ import { useCart } from "@/hooks/useCart";
 import { toast } from "@/components/ui/use-toast";
 import { commercialClient } from "@/api/commercialClient";
 import ShareArtworkButton from "@/components/portfolio/ShareArtworkButton";
+import { SculptureColorPicker } from "@/components/sculptures/SculptureColors";
+import { SCULPTURE_COLORS, colorLabel } from "@/data/sculptures";
 
-export const sculptureCartItem = (item) => ({
+const findColor = (code) => SCULPTURE_COLORS.find((color) => color.code === code);
+
+// A cor escolhida vai no "title", que aparece na mensagem do WhatsApp ao lado do código.
+const cartTitle = (item, colorCode) => {
+  const color = findColor(colorCode);
+  if (color) return `Cor ${colorLabel(color)}`;
+  return item.set || item.code;
+};
+
+export const sculptureCartItem = (item, colorCode = "") => ({
   id: item.cartId,
   code: item.code,
-  title: item.finish || item.set || item.code,
+  title: cartTitle(item, colorCode),
+  color_code: findColor(colorCode)?.code || "",
   image_url: item.photos[0].full,
   category: item.category,
   size: item.size
@@ -18,9 +30,19 @@ export const sculptureCartItem = (item) => ({
 export const sculptureTag = (item) => item.finish || item.set || "";
 
 export default function SculptureQuickView({ item, onClose, onPrev, onNext }) {
-  const { addItem, isInCart } = useCart();
+  const { cart, addItem, updateItem, isInCart } = useCart();
   const [photoIndex, setPhotoIndex] = useState(0);
+  const [colorCode, setColorCode] = useState("");
   const selected = item ? isInCart(item.cartId) : false;
+  const savedColor = item ? cart.find((entry) => entry.id === item.cartId)?.color_code || "" : "";
+  const colorChanged = selected && savedColor !== colorCode;
+
+  useEffect(() => {
+    if (!item) return;
+    // Peça já na seleção: mostra a cor salva. Senão, sugere a cor da simulação, se estiver na cartela.
+    const simulated = SCULPTURE_COLORS.find((color) => color.name === item.finish)?.code || "";
+    setColorCode(isInCart(item.cartId) ? savedColor : item.hasColors ? simulated : "");
+  }, [item]);
 
   useEffect(() => {
     setPhotoIndex(0);
@@ -40,13 +62,21 @@ export default function SculptureQuickView({ item, onClose, onPrev, onNext }) {
   }, [item, onClose, onPrev, onNext]);
 
   const addToSelection = () => {
-    if (!item || selected) return;
-    addItem(sculptureCartItem(item));
+    if (!item) return;
+    if (selected) {
+      if (!colorChanged) return;
+      const { title, color_code } = sculptureCartItem(item, colorCode);
+      updateItem(item.cartId, { title, color_code });
+      toast({ title: `Cor de #${item.code} atualizada` });
+      return;
+    }
+    addItem(sculptureCartItem(item, colorCode));
     toast({ title: `#${item.code} adicionado à sua seleção` });
   };
 
   const photo = item?.photos[photoIndex] || item?.photos[0];
-  const tag = item ? sculptureTag(item) : "";
+  const photoColor = item?.hasColors ? SCULPTURE_COLORS.find((color) => color.name === item.finish) : null;
+  const tag = photoColor ? `Foto na cor ${colorLabel(photoColor)}` : item ? sculptureTag(item) : "";
   const navButton =
     "absolute top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-white/15 bg-black/60 text-white/70 backdrop-blur-sm transition-colors hover:border-gold hover:text-gold";
 
@@ -72,13 +102,13 @@ export default function SculptureQuickView({ item, onClose, onPrev, onNext }) {
               className="grid w-full max-w-6xl overflow-hidden border border-white/10 bg-[#151515] shadow-2xl lg:grid-cols-[minmax(0,1fr)_340px]"
               onClick={(event) => event.stopPropagation()}
             >
-              <div className="relative bg-[#090909]">
+              <div className="relative bg-[#090909] lg:min-h-[480px]">
                 <img
                   key={photo.full}
                   src={photo.full}
                   alt={`${item.category} ${item.code} em ambiente decorado`}
                   draggable={false}
-                  className="aspect-[3/2] w-full object-cover"
+                  className="aspect-[3/2] w-full object-cover lg:absolute lg:inset-0 lg:aspect-auto lg:h-full"
                 />
                 {onPrev ? (
                   <button type="button" onClick={onPrev} className={`${navButton} left-3`} aria-label="Peça anterior">
@@ -130,21 +160,23 @@ export default function SculptureQuickView({ item, onClose, onPrev, onNext }) {
                   </div>
                 </div>
 
+                {item.hasColors ? <SculptureColorPicker value={colorCode} onChange={setColorCode} /> : null}
+
                 <p className="mt-5 text-xs italic leading-relaxed text-white/45">
-                  Imagem ilustrativa: simulação da peça em ambiente decorado. Consulte outras medidas pelo WhatsApp.
+                  Imagem ilustrativa: simulação da peça em ambiente decorado. Consulte outras medidas e cores pelo WhatsApp.
                 </p>
 
                 <div className="mt-auto grid grid-cols-2 gap-2 pt-6">
                   <button
                     type="button"
                     onClick={addToSelection}
-                    disabled={selected}
+                    disabled={selected && !colorChanged}
                     className={`flex min-h-11 items-center justify-center gap-2 px-2 text-[10px] font-bold uppercase tracking-[0.1em] transition-colors ${
-                      selected ? "border border-gold/50 bg-gold/10 text-gold" : "bg-gold text-black hover:bg-[#c9a85d]"
+                      selected && !colorChanged ? "border border-gold/50 bg-gold/10 text-gold" : "bg-gold text-black hover:bg-[#c9a85d]"
                     }`}
                   >
-                    {selected ? <Check size={15} /> : <ListPlus size={15} />}
-                    {selected ? "Na seleção" : "Selecionar"}
+                    {selected && !colorChanged ? <Check size={15} /> : <ListPlus size={15} />}
+                    {selected && !colorChanged ? "Na seleção" : selected ? "Atualizar cor" : "Selecionar"}
                   </button>
                   <ShareArtworkButton
                     image={{ image_url: photo.full, code: item.code }}

@@ -5,6 +5,7 @@ import { ArrowRight, Check, ListPlus } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
 import { toast } from "@/components/ui/use-toast";
 import { allSculptureItems, sculptureSections } from "@/data/sculptures";
+import { SculpturePalette } from "@/components/sculptures/SculptureColors";
 import SculptureQuickView, { sculptureCartItem, sculptureTag } from "@/components/sculptures/SculptureQuickView";
 
 const PAGE_TITLE = "Esculturas de parede | Imagem Fit Quadros";
@@ -120,6 +121,7 @@ export default function Esculturas() {
               </div>
               <p className="max-w-md text-sm leading-relaxed text-white/50 md:text-right">{section.description}</p>
             </div>
+            {section.hasColors ? <SculpturePalette /> : null}
             <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
               {section.items.map((item, index) => (
                 <SculptureCard key={item.id} item={item} index={index} onOpen={openById} />

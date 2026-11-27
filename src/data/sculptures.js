@@ -4,6 +4,21 @@
 
 const photoUrl = (folder, name) => `${import.meta.env.BASE_URL}esculturas/${folder}/${name}.webp`;
 
+// Cartela "Essência Natural": cores em que as esculturas são produzidas.
+// "swatch" é o recorte da pincelada da cartela; "hex" é o tom médio, usado como reserva.
+export const SCULPTURE_PALETTE_NAME = "Essência Natural";
+export const SCULPTURE_COLORS = [
+  { code: "602", name: "Oliva Imperial", hex: "#373825" },
+  { code: "552", name: "Terracota Toscana", hex: "#71493a" },
+  { code: "920", name: "Areia Natural", hex: "#e6dbca" },
+  { code: "668", name: "Névoa de Linho", hex: "#dcd8d1" },
+  { code: "633", name: "Cinza Sereno", hex: "#cdcfd0" },
+  { code: "600", name: "Sálvia Mineral", hex: "#a29b86" },
+  { code: "2149", name: "Verde Orvalho", hex: "#96a27d" }
+].map((color) => ({ ...color, swatch: `${import.meta.env.BASE_URL}esculturas/cores/${color.code}.webp` }));
+
+export const colorLabel = (color) => `${color.code} ${color.name}`;
+
 const SCULPTURES = [
   { id: "ESC-1000-130x48", code: "ESC-1000", size: "130 x 48 cm", photos: ["esc-1000-130x48"] },
   { id: "ESC-1001-20x110", code: "ESC-1001", size: "20 x 110 cm", photos: ["esc-1001-20x110"] },
@@ -31,13 +46,13 @@ const SCULPTURES = [
   { id: "ESC-1014-55x160", code: "ESC-1014", size: "55 x 160 cm", photos: ["esc-1014-55x160"] },
   { id: "ESC-1015-50x190", code: "ESC-1015", size: "50 x 190 cm", photos: ["esc-1015-50x190"] },
   { id: "ESC-1015-60x190", code: "ESC-1015", size: "60 x 190 cm", photos: ["esc-1015-60x190"] },
-  { id: "ESC-1016-25x90", code: "ESC-1016", size: "25 x 90 cm", finish: "Natal", photos: ["esc-1016-25x90"] },
+  { id: "ESC-1016-25x90", code: "ESC-1016", size: "25 x 90 cm", finish: "Areia Natural", photos: ["esc-1016-25x90"] },
   { id: "ESC-1016-1-92x25", code: "ESC-1016-1", size: "92 x 25 cm", finish: "Sunderland", photos: ["esc-1016-1-92x25"] },
-  { id: "ESC-1017-32x90", code: "ESC-1017", size: "32 x 90 cm", finish: "Natal", photos: ["esc-1017-32x90"] },
+  { id: "ESC-1017-32x90", code: "ESC-1017", size: "32 x 90 cm", finish: "Areia Natural", photos: ["esc-1017-32x90"] },
   { id: "ESC-1017-1-35x95", code: "ESC-1017-1", size: "35 x 95 cm", finish: "Sunderland", photos: ["esc-1017-1-35x95"] },
-  { id: "ESC-1018-38x90", code: "ESC-1018", size: "38 x 90 cm", finish: "Natal", photos: ["esc-1018-38x90"] },
+  { id: "ESC-1018-38x90", code: "ESC-1018", size: "38 x 90 cm", finish: "Areia Natural", photos: ["esc-1018-38x90"] },
   { id: "ESC-1018-1-40x100", code: "ESC-1018-1", size: "40 x 100 cm", finish: "Sunderland", photos: ["esc-1018-1-40x100"] },
-  { id: "ESC-1019-40x85", code: "ESC-1019", size: "40 x 85 cm", finish: "Natal", photos: ["esc-1019-40x85"] },
+  { id: "ESC-1019-40x85", code: "ESC-1019", size: "40 x 85 cm", finish: "Areia Natural", photos: ["esc-1019-40x85"] },
   { id: "ESC-1019-1-40x85", code: "ESC-1019-1", size: "40 x 85 cm", finish: "Sunderland", photos: ["esc-1019-1-40x85"] }
 ];
 
@@ -59,9 +74,10 @@ const SCULPTURE_FRAMES = [
   { id: "QD-07619-63x103", code: "QD-07619", size: "63 x 103 cm", set: "Dupla", photos: ["qd-07619-63x103"] }
 ];
 
-const withPhotos = (category) => (item) => ({
+const withPhotos = (category, hasColors = false) => (item) => ({
   ...item,
   category,
+  hasColors,
   cartId: `escultura:${item.id}`,
   photos: item.photos.map((name) => ({ full: photoUrl("full", name), thumb: photoUrl("thumb", name) }))
 });
@@ -71,8 +87,9 @@ export const sculptureSections = [
     id: "esculturas",
     title: "Esculturas",
     eyebrow: "Peças de parede",
+    hasColors: true,
     description: "Esculturas de parede em relevo que trazem volume e movimento ao ambiente. Ficam bem sozinhas, em dupla ou ao lado de quadros.",
-    items: SCULPTURES.map(withPhotos("Esculturas"))
+    items: SCULPTURES.map(withPhotos("Esculturas", true))
   },
   {
     id: "quadros-escultura",
