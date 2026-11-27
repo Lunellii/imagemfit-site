@@ -8,6 +8,7 @@ import { useCart } from "@/hooks/useCart";
 import { withDisplayCategory } from "@/utils/categoryText";
 import ProductQuickView from "@/components/portfolio/ProductQuickView";
 import ShareArtworkButton from "@/components/portfolio/ShareArtworkButton";
+import ShareCategoryButton from "@/components/portfolio/ShareCategoryButton";
 
 const PAGE_SIZE = 35;
 const normalizeCategoryName = (value) =>
@@ -161,6 +162,11 @@ export default function CategoryDetail() {
           <p className="mt-3 text-xs text-white/30">{totalImages} quadro(s){totalPages > 1 ? ` · página ${currentPage} de ${totalPages}` : ""}</p>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/55">Abra um produto, escolha uma medida se desejar ou compartilhe a imagem com o código.</p>
           <p className="mt-2 text-xs italic text-white/40">Imagens ilustrativas. Cores e detalhes podem ter pequenas alterações após a impressão.</p>
+          {category ? (
+            <div className="mt-6">
+              <ShareCategoryButton name={category.name} path={`/portfolio/categoria/${id}`} />
+            </div>
+          ) : null}
         </motion.header>
 
         {images.length ? (

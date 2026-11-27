@@ -6,6 +6,7 @@ import { useCart } from "@/hooks/useCart";
 import { toast } from "@/components/ui/use-toast";
 import { allSculptureItems, sculptureSections } from "@/data/sculptures";
 import { SculpturePalette } from "@/components/sculptures/SculptureColors";
+import ShareCategoryButton from "@/components/portfolio/ShareCategoryButton";
 import SculptureQuickView, { sculptureCartItem, sculptureTag } from "@/components/sculptures/SculptureQuickView";
 
 const PAGE_TITLE = "Esculturas de parede | Imagem Fit Quadros";
@@ -108,6 +109,7 @@ export default function Esculturas() {
                 {section.title} <span className="text-gold">{section.items.length}</span>
               </a>
             ))}
+            <ShareCategoryButton name="Esculturas" path="/esculturas" label="Compartilhar" />
           </nav>
           <p className="mt-5 text-xs italic text-white/40">Imagens ilustrativas: simulações das peças em ambientes decorados.</p>
         </motion.header>

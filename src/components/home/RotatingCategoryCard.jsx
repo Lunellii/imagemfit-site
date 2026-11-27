@@ -2,10 +2,11 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ImageIcon } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+import ShareCategoryButton from "@/components/portfolio/ShareCategoryButton";
 
 const ROTATION_MS = 30000;
 
-export default function RotatingCategoryCard({ category, linkTo, coverImages = [], className = "", imageHeight = "h-36 sm:h-44 md:h-52" }) {
+export default function RotatingCategoryCard({ category, linkTo, coverImages = [], className = "", imageHeight = "h-36 sm:h-44 md:h-52", shareable = true }) {
   const availableImages = useMemo(
     () => coverImages.filter((image) => typeof image?.image_url === "string" && image.image_url.length > 0),
     [coverImages]
@@ -31,6 +32,7 @@ export default function RotatingCategoryCard({ category, linkTo, coverImages = [
   const activeImage = canShowCover ? availableImages[imageIndex] : null;
 
   return (
+    <div className="relative h-full">
     <Link to={linkTo} className={`group block border border-border bg-card h-full hover:border-gold/50 transition-colors ${className}`}>
       <div className={`relative overflow-hidden border-b border-border ${imageHeight}`}>
         {activeImage ? (
@@ -89,5 +91,11 @@ export default function RotatingCategoryCard({ category, linkTo, coverImages = [
         <div className="mt-3 sm:mt-5 h-px bg-gradient-to-r from-gold/60 to-transparent scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500" />
       </div>
     </Link>
+      {shareable ? (
+        <div className="absolute right-2 top-2 z-10">
+          <ShareCategoryButton compact name={category.name} path={linkTo} />
+        </div>
+      ) : null}
+    </div>
   );
 }
