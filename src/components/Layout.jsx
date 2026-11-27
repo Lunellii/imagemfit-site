@@ -104,6 +104,7 @@ export default function Layout() {
   const navLinks = [
     { to: "/", label: "Início" },
     { to: "/portfolio", label: "Portfólio" },
+    { to: "/esculturas", label: "Esculturas" },
     { to: "/parceiros", label: "Para lojistas" },
     { to: "/artista", label: "Artista" },
     { to: "/contato", label: "Contato" }
