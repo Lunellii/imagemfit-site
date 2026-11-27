@@ -17,8 +17,6 @@ export const SCULPTURE_COLORS = [
   { code: "2149", name: "Verde Orvalho", hex: "#98a888" }
 ].map((color) => ({ ...color, swatch: `${import.meta.env.BASE_URL}esculturas/cores/${color.code}.webp` }));
 
-export const SCULPTURE_COLOR_SAMPLE_PHOTO = `${import.meta.env.BASE_URL}esculturas/cores/amostra-real.webp`;
-
 export const colorLabel = (color) => `${color.code} ${color.name}`;
 
 const SCULPTURES = [
