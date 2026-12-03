@@ -208,7 +208,7 @@ export default function ProductQuickView({ image, categoryName = "", onClose }) 
                     {selected && !selectionChanged ? <Check size={15} /> : <ListPlus size={15} />}
                     {selected && !selectionChanged ? "Na seleção" : selected ? "Atualizar" : "Selecionar"}
                   </button>
-                  <ShareArtworkButton image={image} className="flex min-h-10 min-w-0 items-center justify-center gap-1 border border-gold/45 px-2 py-2 text-[9px] font-bold uppercase tracking-[0.04em] text-gold transition-colors hover:border-gold hover:bg-gold/10 disabled:opacity-50 sm:gap-2 sm:text-[10px] sm:tracking-[0.1em]" />
+                  <ShareArtworkButton image={image} size={sizeValue} className="flex min-h-10 min-w-0 items-center justify-center gap-1 border border-gold/45 px-2 py-2 text-[9px] font-bold uppercase tracking-[0.04em] text-gold transition-colors hover:border-gold hover:bg-gold/10 disabled:opacity-50 sm:gap-2 sm:text-[10px] sm:tracking-[0.1em]" />
 
                 </div>
               </div>

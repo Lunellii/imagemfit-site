@@ -13,7 +13,8 @@ import {
   setFont,
 } from "@/utils/shareImageKit";
 
-export async function createArtworkFile({ image_url: imageUrl, code }) {
+export async function createArtworkFile({ image_url: imageUrl, code }, size = "") {
+  const sizeLabel = String(size || "").trim();
   const [image, logo] = await Promise.all([loadImage(imageUrl), loadLogo(), loadShareFonts()]);
   if (!image) throw new Error("IMAGE_LOAD_FAILED");
 
@@ -21,7 +22,7 @@ export async function createArtworkFile({ image_url: imageUrl, code }) {
   const height = Math.round((image.naturalHeight * width) / image.naturalWidth);
   const s = width / 1080;
   const lineHeight = Math.max(3, Math.round(5 * s));
-  const footerHeight = Math.round(150 * s);
+  const footerHeight = Math.round((sizeLabel ? 196 : 150) * s);
   const noticeHeight = Math.round(66 * s);
   const padding = Math.round(48 * s);
   const canvas = document.createElement("canvas");
@@ -47,10 +48,16 @@ export async function createArtworkFile({ image_url: imageUrl, code }) {
   context.textAlign = "right";
   context.fillStyle = SHARE_COLORS.gold;
   setFont(context, `600 ${Math.round(14 * s)}px ${SANS}`, 5 * s);
-  context.fillText("CÓDIGO DO QUADRO", width - padding - 5 * s, footerY + footerHeight / 2 - 18 * s);
+  context.fillText("CÓDIGO DO QUADRO", width - padding - 5 * s, footerY + footerHeight / 2 - 18 * s - (sizeLabel ? 22 * s : 0));
   context.fillStyle = "#ffffff";
   setFont(context, `700 ${Math.round(44 * s)}px ${SANS}`, 1 * s);
-  context.fillText(`#${code}`, width - padding, footerY + footerHeight / 2 + 32 * s, width * 0.5);
+  const codeShift = sizeLabel ? -22 * s : 0;
+  context.fillText(`#${code}`, width - padding, footerY + footerHeight / 2 + 32 * s + codeShift, width * 0.5);
+  if (sizeLabel) {
+    context.fillStyle = SHARE_COLORS.gold;
+    setFont(context, `600 ${Math.round(24 * s)}px ${SANS}`, 2 * s);
+    context.fillText(`TAMANHO ${sizeLabel.toUpperCase().replace(/\s*CM$/, "")} CM`, width - padding, footerY + footerHeight / 2 + 62 * s, width * 0.5);
+  }
 
   const noticeY = footerY + footerHeight;
   context.fillStyle = SHARE_COLORS.inkSoft;

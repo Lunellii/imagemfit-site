@@ -3,7 +3,7 @@ import { Loader2, Share2 } from "lucide-react";
 import { toast } from "@/components/ui/use-toast";
 import { createArtworkFile, downloadArtwork } from "@/utils/shareArtwork";
 
-export default function ShareArtworkButton({ image, className = "", compact = false }) {
+export default function ShareArtworkButton({ image, size = "", className = "", compact = false }) {
   const [sharing, setSharing] = useState(false);
 
   const handleShare = async (event) => {
@@ -12,10 +12,14 @@ export default function ShareArtworkButton({ image, className = "", compact = fa
     setSharing(true);
     let file;
     try {
-      file = await createArtworkFile(image);
-      const shareData = { files: [file], title: `Imagem Fit #${image.code}` };
+      file = await createArtworkFile(image, size);
+      const caption = size ? `Imagem Fit #${image.code} - Tamanho ${size}` : `Imagem Fit #${image.code}`;
+      const shareData = { files: [file], title: caption, text: caption };
+      const fileOnly = { files: [file], title: caption };
       if (typeof navigator.share === "function" && (typeof navigator.canShare !== "function" || navigator.canShare(shareData))) {
         await navigator.share(shareData);
+      } else if (typeof navigator.share === "function" && navigator.canShare?.(fileOnly)) {
+        await navigator.share(fileOnly);
       } else {
         downloadArtwork(file);
         toast({ title: "Imagem com código salva", description: "Agora você pode enviá-la pelo aplicativo que preferir." });
